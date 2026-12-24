@@ -5,17 +5,18 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#theme').onclick=()=>{const d=root.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}wake()};
 
 /* folder */
-const stage=$('#stage'),folder=$('#folder');let settle;
+const stage=$('#stage'),folder=$('#folder'),tap=matchMedia('(pointer:coarse)').matches?'Tap':'Click';let settle;
+$('#act').textContent=tap+' to open';
 folder.onclick=()=>{
   const o=stage.classList.toggle('open');
   folder.setAttribute('aria-expanded',o);
-  $('#act').textContent=o?'Click to close':'Click to open';
+  $('#act').textContent=tap+(o?' to close':' to open');
   $('#hint').textContent=o?'Pick a file, or keep scrolling':'Open the folder, or just scroll';
   clearTimeout(settle);stage.classList.remove('settled');stage.classList.toggle('closing',!o);
   settle=setTimeout(()=>o?stage.classList.add('settled'):stage.classList.remove('closing'),o?1250:1500);
   nav();wake();
 };
-function nav(){body.classList.toggle('show-nav',scrollY>innerHeight*.45||(stage.classList.contains('open')&&innerWidth>900))}
+function nav(){body.classList.toggle('scrolled',scrollY>24);body.classList.toggle('show-nav',scrollY>innerHeight*.45||(stage.classList.contains('open')&&innerWidth>900))}
 addEventListener('scroll',()=>{nav();wake()},{passive:true});addEventListener('resize',nav);nav();
 
 /* mascot: ducks into the folder, then comes back as a guide */
@@ -59,7 +60,7 @@ function anchor(){const r=$('#eyelet').getBoundingClientRect();return r.bottom>0
 function step(){
   const a=anchor();
   if(!started){const s=a||ptr;if(!s){raf=0;return}P.forEach((p,i)=>{p.x=p.px=s.x+i*2;p.y=p.py=s.y+i*4});started=true}
-  let seg=a?5.5:6.5;
+  let seg=a?(ptr?5.5:3.4):6.5;
   if(a&&ptr)seg=Math.max(seg,Math.hypot(ptr.x-a.x,ptr.y-a.y)*1.12/(N-1));
   let move=0;
   for(const p of P){const vx=(p.x-p.px)*.93,vy=(p.y-p.py)*.93;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+.42;}
