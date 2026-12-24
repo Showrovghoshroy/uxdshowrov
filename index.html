@@ -1,802 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Showrov Ghosh Roy — Business-Driven UI/UX Designer</title>
-<meta name="description" content="Showrov Ghosh Roy is a Business-Driven UI/UX Designer creating intuitive, accessible, and AI-powered digital products by solving real user problems before designing interfaces." />
-<meta name="author" content="Showrov Ghosh Roy" />
-<meta property="og:title" content="Showrov Ghosh Roy — UI/UX Designer" />
-<meta property="og:description" content="Designing digital experiences that put users first." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="https://showrovghoshroy.github.io/images/me.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-:root{
-  --bg:#ffffff;
-  --bg-soft:#f5f5f5;
-  --text:#111111;
-  --text-2:#6b7280;
-  --border:#e5e7eb;
-  --accent:#3b4fff;
-  --accent-soft:#eef0ff;
-  --card:#ffffff;
-  --nav-bg:rgba(255,255,255,.78);
-  --menu-bg:#ffffff;
-  --shadow:0 24px 60px -24px rgba(17,17,17,.14);
-}
-html.dark{
-  --bg:#0c0c0e;
-  --bg-soft:#141416;
-  --text:#f4f4f5;
-  --text-2:#9ca3af;
-  --border:#232326;
-  --accent:#7b8cff;
-  --accent-soft:#181b2e;
-  --card:#101013;
-  --nav-bg:rgba(12,12,14,.78);
-  --menu-bg:#101014;
-  --shadow:0 24px 60px -24px rgba(0,0,0,.6);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{
-  font-family:'Inter',system-ui,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  transition:background .35s ease,color .35s ease;
-}
-h1,h2,h3,h4{font-family:'Geist','Inter',sans-serif;font-weight:600;line-height:1.12;letter-spacing:-.02em}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--accent);color:#fff}
-
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-section{padding:110px 0}
-section[id],footer[id]{scroll-margin-top:110px}
-@media(max-width:640px){section{padding:72px 0}section[id]{scroll-margin-top:96px}}
-
-/* ---------- eyebrow ---------- */
-.eyebrow{
-  display:flex;align-items:center;gap:12px;
-  font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--text-2);margin-bottom:26px;
-}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
-.section-title{font-size:clamp(30px,4.4vw,50px);max-width:760px;margin-bottom:18px}
-.section-lede{color:var(--text-2);max-width:620px;font-size:17px}
-
-/* ---------- nav ---------- */
-.nav{
-  position:fixed;top:16px;left:50%;transform:translateX(-50%);
-  z-index:100;width:min(1120px,calc(100% - 32px));
-  display:flex;align-items:center;justify-content:space-between;
-  padding:10px 10px 10px 20px;border:1px solid var(--border);border-radius:100px;
-  background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  transition:background .35s ease,border-color .35s ease;
-}
-.brand{font-family:'Geist',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.01em}
-.brand span{color:var(--accent)}
-.nav-links{display:flex;gap:26px;list-style:none}
-.nav-links a{font-size:14px;font-weight:500;color:var(--text-2);position:relative;padding:4px 0;transition:color .2s}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--accent);transition:width .28s ease}
-.nav-links a:hover,.nav-links a.active{color:var(--text)}
-.nav-links a:hover::after,.nav-links a.active::after{width:100%}
-.nav-right{display:flex;align-items:center;gap:10px}
-.theme-btn{
-  width:38px;height:38px;border-radius:50%;border:1px solid var(--border);
-  background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center;
-  transition:border-color .2s,transform .2s;
-}
-.theme-btn:hover{border-color:var(--accent);transform:rotate(15deg)}
-.nav-cta{
-  padding:10px 20px;border-radius:100px;background:var(--text);color:var(--bg);
-  font-size:14px;font-weight:500;transition:background .2s,transform .2s;
-}
-.nav-cta:hover{background:var(--accent);color:#fff;transform:translateY(-1px)}
-.menu-btn{display:none;width:38px;height:38px;border:1px solid var(--border);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;font-size:16px}
-@media(max-width:860px){
-  .nav-links{
-    display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;
-    flex-direction:column;gap:16px;padding:22px 20px;
-    background:var(--menu-bg);
-    backdrop-filter:blur(28px) saturate(1.6);-webkit-backdrop-filter:blur(28px) saturate(1.6);
-    border:1px solid var(--border);border-radius:24px;
-    box-shadow:0 24px 50px -18px rgba(0,0,0,.28);
-  }
-  .nav-links.open{display:flex}
-  .nav-links a{padding:10px 12px}
-  .menu-btn{display:grid;place-items:center}
-  .nav-cta{display:none}
-}
-
-/* ---------- hero ---------- */
-.hero{padding:140px 0 80px;position:relative;overflow:hidden}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:7px 16px;border:1px solid var(--border);border-radius:100px;
-  font-size:13px;font-weight:500;color:var(--text-2);margin-bottom:30px;background:var(--card);
-}
-.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(59,79,255,.4)}50%{box-shadow:0 0 0 6px rgba(59,79,255,0)}}
-.hero h1{font-size:clamp(42px,7vw,84px);font-weight:700;max-width:960px;margin-bottom:26px}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero-sub{font-size:clamp(16px,1.6vw,19px);color:var(--text-2);max-width:600px;margin-bottom:40px}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px}
-.btn{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:15px 30px;border-radius:100px;font-size:15px;font-weight:500;
-  transition:transform .2s,background .2s,border-color .2s,color .2s;
-}
-.btn svg{transition:transform .25s}
-.btn:hover svg{transform:translateX(4px)}
-.btn-primary{background:var(--text);color:var(--bg)}
-.btn-primary:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
-.btn-ghost{border:1px solid var(--border);color:var(--text)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-.hero-grid{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:stretch}
-.hero-photo{width:min(380px,85vw);position:relative;perspective:1000px}
-.photo-card{
-  position:absolute;inset:0;z-index:1;
-  border:1px solid var(--border);border-radius:28px;overflow:hidden;
-  background:#f9f9fc;box-shadow:var(--shadow);
-  transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;
-  will-change:transform;
-}
-.hero-photo:hover .photo-card{box-shadow:0 34px 70px -24px rgba(17,17,17,.24)}
-.photo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
-.stamp{
-  position:absolute;top:-26px;right:-26px;width:130px;height:130px;
-  z-index:2;filter:drop-shadow(0 10px 24px rgba(17,17,17,.14));
-}
-.stamp-spin{transform-origin:80px 80px;animation:stampSpin 14s linear infinite}
-@keyframes stampSpin{to{transform:rotate(360deg)}}
-@media(max-width:860px){.stamp{width:104px;height:104px;top:-18px;right:-14px}}
-.hero-grid > div:first-child .hero-actions{margin-bottom:0}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero-photo{order:2;width:min(320px,80vw);height:430px;margin:0 auto}.hero{padding-top:124px}}
-.hero-actions{margin-bottom:0}
-.hero-grid{margin-bottom:64px}
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border)}
-.hero-stats div{padding:22px 18px 0;border-left:1px solid var(--border)}
-.hero-stats div:first-child{border-left:none;padding-left:0}
-.hero-stats b{display:block;font-family:'Geist',sans-serif;font-size:15px;font-weight:600;margin-bottom:4px}
-.hero-stats span{font-size:13px;color:var(--text-2)}
-@media(max-width:720px){.hero-stats{grid-template-columns:repeat(2,1fr);gap:22px 0}.hero-stats div:nth-child(3){border-left:none;padding-left:0}}
-
-/* ---------- marquee ---------- */
-.marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:20px 0;white-space:nowrap}
-.marquee-track{display:inline-flex;gap:56px;animation:scroll 34s linear infinite}
-.marquee span{font-family:'Geist',sans-serif;font-size:15px;font-weight:500;color:var(--text-2);display:inline-flex;align-items:center;gap:56px}
-.marquee span::after{content:"◆";font-size:8px;color:var(--accent)}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
-/* ---------- about ---------- */
-.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:start}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:44px}}
-.about-copy p{color:var(--text-2);font-size:17px;margin-bottom:20px}
-.about-copy p strong{color:var(--text);font-weight:600}
-.principles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:480px){.principles{grid-template-columns:1fr}}
-.principle{
-  padding:16px 18px;border:1px solid var(--border);border-radius:16px;
-  font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px;
-  transition:border-color .25s,transform .25s;background:var(--card);
-}
-.principle:hover{border-color:var(--accent);transform:translateY(-2px)}
-.principle i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
-
-/* ---------- timeline (education + experience) ---------- */
-.timeline{border-left:1px solid var(--border);margin-left:6px}
-.t-item{position:relative;padding:0 0 44px 36px}
-.t-item:last-child{padding-bottom:0}
-.t-item::before{
-  content:"";position:absolute;left:-6.5px;top:6px;width:12px;height:12px;border-radius:50%;
-  background:var(--bg);border:2px solid var(--accent);
-}
-.t-date{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;display:block}
-.t-item h3{font-size:21px;margin-bottom:4px}
-.t-item .place{color:var(--text-2);font-size:15px;margin-bottom:14px}
-.t-tags{display:flex;flex-wrap:wrap;gap:8px}
-.t-tags span{font-size:13px;color:var(--text-2);border:1px solid var(--border);border-radius:100px;padding:5px 13px;background:var(--card)}
-.certs{margin-top:12px}
-.cert{padding:14px 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:3px}
-.cert:last-child{border-bottom:none}
-.cert b{font-family:'Geist',sans-serif;font-size:15px;font-weight:600}
-.cert span{font-size:13px;color:var(--text-2)}
-.cert a{font-size:13px;font-weight:600;color:var(--accent);margin-top:2px;transition:opacity .2s}
-.cert a:hover{opacity:.75}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:70px}
-@media(max-width:860px){.two-col{grid-template-columns:1fr;gap:60px}}
-.col-label{font-family:'Geist',sans-serif;font-size:17px;font-weight:600;margin-bottom:30px;display:flex;align-items:center;gap:10px}
-.col-label i{color:var(--accent);font-style:normal}
-
-/* ---------- skills ---------- */
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:960px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.skills-grid{grid-template-columns:1fr}}
-.skill-card{
-  border:1px solid var(--border);border-radius:22px;padding:28px;background:var(--card);
-  transition:transform .28s,box-shadow .28s,border-color .28s;
-}
-.skill-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--accent)}
-.skill-card h3{font-size:17px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.skill-card h3 .num{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.05em}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-size:13px;padding:6px 13px;border-radius:100px;background:var(--bg-soft);color:var(--text-2);transition:background .2s,color .2s}
-.skill-card:hover .chips span:hover{background:var(--accent-soft);color:var(--accent)}
-
-/* ---------- services ---------- */
-.services{background:var(--bg-soft);transition:background .35s}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:960px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
-.svc{
-  display:flex;align-items:center;gap:14px;padding:20px 22px;
-  background:var(--card);border:1px solid var(--border);border-radius:18px;
-  font-size:15px;font-weight:500;transition:transform .22s,border-color .22s;
-}
-.svc:hover{transform:translateY(-3px);border-color:var(--accent)}
-.svc svg{flex:none;color:var(--accent)}
-
-/* ---------- design presence ---------- */
-.presence-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-@media(max-width:760px){.presence-grid{grid-template-columns:1fr}}
-.p-card{
-  border:1px solid var(--border);border-radius:24px;padding:34px;background:var(--card);
-  display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;
-  transition:transform .3s,box-shadow .3s,border-color .3s;
-}
-.p-card::after{
-  content:"↗";position:absolute;top:26px;right:28px;font-size:20px;color:var(--text-2);
-  transition:transform .3s,color .3s;
-}
-.p-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--accent)}
-.p-card:hover::after{transform:translate(4px,-4px);color:var(--accent)}
-.p-logo{width:48px;height:48px;border-radius:14px;background:var(--bg-soft);display:grid;place-items:center;color:var(--text)}
-.p-card h3{font-size:20px}
-.p-card p{color:var(--text-2);font-size:15px;flex:1}
-.p-card .visit{font-size:14px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px}
-
-/* ---------- philosophy ---------- */
-.philosophy h2{font-size:clamp(30px,4.6vw,54px);max-width:840px;margin-bottom:56px}
-.philosophy h2 em{font-style:normal;color:var(--accent)}
-.phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--border)}
-@media(max-width:860px){.phil-grid{grid-template-columns:1fr}}
-.phil{padding:30px 26px 30px 0;border-bottom:1px solid var(--border)}
-.phil-grid .phil:nth-child(3n+2),.phil-grid .phil:nth-child(3n){padding-left:26px;border-left:1px solid var(--border)}
-@media(max-width:860px){.phil-grid .phil{padding-left:0!important;border-left:none!important}}
-.phil b{font-family:'Geist',sans-serif;display:block;font-size:16px;margin-bottom:8px;font-weight:600}
-.phil p{font-size:14px;color:var(--text-2)}
-
-/* ---------- contact ---------- */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
-@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
-.contact h2{font-size:clamp(34px,5vw,58px);margin-bottom:20px}
-.contact-info p{color:var(--text-2);font-size:17px;margin-bottom:34px;max-width:420px}
-.contact-email{
-  display:inline-flex;align-items:center;gap:12px;font-family:'Geist',sans-serif;
-  font-size:clamp(17px,2.4vw,22px);font-weight:600;margin-bottom:36px;
-  border-bottom:2px solid var(--accent);padding-bottom:4px;transition:color .2s;
-}
-.contact-email:hover{color:var(--accent)}
-.socials{display:flex;gap:10px;flex-wrap:wrap}
-.socials a{
-  padding:10px 20px;border:1px solid var(--border);border-radius:100px;font-size:14px;font-weight:500;
-  transition:border-color .2s,color .2s,transform .2s;background:var(--card);
-}
-.socials a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-.form{display:flex;flex-direction:column;gap:14px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:520px){.form-row{grid-template-columns:1fr}}
-.field label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin-bottom:7px}
-.field input,.field textarea{
-  width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:14px;
-  background:var(--card);color:var(--text);font:inherit;font-size:15px;
-  transition:border-color .2s,box-shadow .2s;
-}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.field textarea{min-height:140px;resize:vertical}
-.form .btn-primary{border:none;cursor:pointer;justify-content:center;font-family:inherit}
-.form-note{font-size:13px;color:var(--text-2)}
-
-/* ---------- footer ---------- */
-footer{border-top:1px solid var(--border);padding:56px 0 40px}
-.foot-name{
-  font-family:'Geist',sans-serif;font-weight:700;letter-spacing:-.01em;
-  font-size:clamp(36px,12.5vw,190px);color:var(--text);opacity:.13;line-height:1;
-  user-select:none;margin-bottom:44px;white-space:nowrap;overflow:hidden;text-align:left;
-}
-.foot-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.foot-row nav{display:flex;gap:22px;flex-wrap:wrap}
-.foot-row nav a{font-size:14px;color:var(--text-2);transition:color .2s}
-.foot-row nav a:hover{color:var(--text)}
-.foot-row small{font-size:13px;color:var(--text-2)}
-.foot-tag{margin-top:16px;font-size:13px;color:var(--text-2);font-style:italic}
-
-/* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visible{opacity:1;transform:none}
-.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none}
-}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-/* ---------- custom cursor (Portavia style) ---------- */
-.cursor-dot,.cursor-ring{
-  position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
-  border-radius:50%;transform:translate(-50%,-50%);
-}
-.cursor-dot{width:7px;height:7px;background:var(--accent)}
-.cursor-ring{
-  width:34px;height:34px;border:1.5px solid var(--accent);opacity:.45;
-  transition:width .25s ease,height .25s ease,opacity .25s ease;
-}
-body.cursor-hover .cursor-ring{width:56px;height:56px;opacity:.9}
-@media(hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
-@media(prefers-reduced-motion:reduce){.cursor-dot,.cursor-ring{display:none}}
-
-</style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showrov Ghosh Roy, UI/UX Designer</title>
+<meta name="description" content="Showrov Ghosh Roy is a UI/UX designer at EchoLogyx in Chittagong, Bangladesh. Product design, dashboards, e-commerce and mobile apps.">
+<meta property="og:title" content="Showrov Ghosh Roy, UI/UX Designer">
+<meta property="og:description" content="Open the folder to see my work.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="northline.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 8a3 3 0 0 1 3-3h7l4 4h9a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z' fill='%231f45ff'/%3E%3C/svg%3E">
+<link rel="preload" href="RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}
+document.documentElement.classList.add('js');
+</script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#work">Skip to work</a>
+<canvas id="string" aria-hidden="true"></canvas>
 
-<!-- NAV -->
-<header class="nav" role="banner">
-  <a class="brand" href="#home">Showrov<span>.</span></a>
-  <nav aria-label="Main navigation">
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#philosophy">Philosophy</a></li>
-    </ul>
+<header class="top">
+  <a class="name" href="#home">Showrov Ghosh Roy</a>
+  <nav class="files" aria-label="Sections">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#activity">Activity</a>
   </nav>
-  <div class="nav-right">
-    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
-      <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  <div class="right">
+    <button class="theme" id="theme" aria-label="Switch light or dark theme">
+      <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
-    <a class="nav-cta" href="#contact">Contact Me</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <a class="btn" href="#contact">Contact</a>
   </div>
 </header>
 
-<!-- HERO -->
+<main>
 <section class="hero" id="home">
-  <div class="wrap">
-    <div class="hero-badge reveal"><span class="dot"></span>Problems first, pixels second.</div>
-    <div class="hero-grid">
-      <div>
-        <h1 class="reveal d1">Designing digital experiences that put <em>users first</em>.</h1>
-        <p class="hero-sub reveal d2">I'm a business-driven UI/UX designer. I build intuitive, accessible, AI-powered products — and I solve the real user problem before I design the interface.</p>
-        <div class="hero-actions reveal d3">
-          <a class="btn btn-primary" href="#work">View Portfolio
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#contact">Contact Me</a>
-        </div>
-      </div>
-      <div class="hero-photo reveal d2">
-        <div class="stamp" aria-hidden="true">
-          <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
-            <defs><path id="stampCircle" d="M80,80 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
-            <circle cx="80" cy="80" r="79" fill="var(--bg)" stroke="var(--border)" stroke-width="1"/>
-            <circle cx="80" cy="80" r="40" fill="none" stroke="var(--border)" stroke-width="1"/>
-            <g class="stamp-spin">
-              <text font-family="Geist, Inter, sans-serif" font-size="14.5" font-weight="600" letter-spacing="3.5" fill="var(--text)">
-                <textPath href="#stampCircle">UX DESIGNER • UX DESIGNER •</textPath>
-              </text>
-            </g>
-            <text x="80" y="88" text-anchor="middle" font-size="24" fill="var(--accent)">✦</text>
-          </svg>
-        </div>
-        <div class="photo-card">
-          <img src="me.webp" alt="Portrait of Showrov Ghosh Roy" loading="eager" />
-        </div>
-      </div>
-    </div>
-    <div class="hero-stats reveal">
-      <div><b>UI/UX Designer</b><span>Product-focused craft</span></div>
-      <div><b>Enterprise Design</b><span>SaaS &amp; dashboards</span></div>
-      <div><b>UX Strategy</b><span>Business-driven outcomes</span></div>
-      <div><b>AI-assisted Workflow</b><span>Modern design process</span></div>
-    </div>
+  <div class="wrap"><h1>I'm Showrov, a UI/UX designer who solves the problem before drawing the screen.</h1></div>
+  <div class="stage" id="stage">
+    <div class="back" aria-hidden="true"><svg viewBox="0 0 418 327" preserveAspectRatio="none"><path fill="currentColor" d="M0 24C0 9 9 0 24 0h134c10 0 17 4 23 12l20 24h199c11 0 18 7 18 18v255c0 11-7 18-18 18H18c-11 0-18-7-18-18z"/></svg></div>
+    <nav id="files" aria-label="Portfolio files">
+      <a class="file pic" href="#work"><img src="flowday.webp" alt="" style="object-position:70% 50%"><span>Work</span></a>
+      <a class="file" href="#experience" style="--c:#dfe5ff;--k:#17171a">Experience<p>EchoLogyx, REPLIQ, IEEE</p></a>
+      <a class="file pic" href="#about"><img src="me.webp" alt=""><span>About</span></a>
+      <a class="file" href="#skills" style="--c:var(--string);--k:var(--on-string)">Skills<p>UX, UI, product, AI</p></a>
+      <a class="file pic" href="#activity"><img src="encore.webp" alt="" style="object-position:8% 50%"><span>Activity</span></a>
+      <a class="file" href="#contact" style="--c:#fff;--k:#17171a">Contact<p>Send me a message</p></a>
+    </nav>
+    <button class="folder" id="folder" aria-expanded="false" aria-controls="files">
+      <small>UI/UX designer at EchoLogyx</small>
+      <strong>Portfolio</strong>
+      <span class="foot"><span id="act">Click to open</span><span>2026</span></span>
+      <i class="eyelet" id="eyelet" aria-hidden="true"></i>
+    </button>
+    <div class="peek" aria-hidden="true"><img src="mascot.webp" alt="" width="640" height="713"></div>
+    <p class="hint" id="hint">Open the folder, or just scroll</p>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>UX Research</span><span>SaaS Design</span><span>Design Systems</span><span>Enterprise Dashboards</span><span>Interactive Prototyping</span><span>Accessibility</span><span>AI-assisted Design</span><span>Product Strategy</span>
-    <span>UX Research</span><span>SaaS Design</span><span>Design Systems</span><span>Enterprise Dashboards</span><span>Interactive Prototyping</span><span>Accessibility</span><span>AI-assisted Design</span><span>Product Strategy</span>
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="eyebrow reveal">About Showrov</div>
-    <div class="about-grid">
-      <div class="about-copy reveal d1">
-        <h2 class="section-title">I start with the problem, not the interface.</h2>
-        <p>I'm <strong>Showrov</strong> — a UI/UX designer at EchoLogyx. I care as much about why a product exists as how it looks, so I spend most of my time on research and strategy before I touch the UI.</p>
-        <p>Every good product I've worked on started the same way: with a real user pain point, not a screen. I design with <strong>human-centered methods</strong>, a bit of <strong>cognitive psychology</strong>, and <strong>AI in my daily workflow</strong> — but the goal never changes. Understand the person, respect their attention, and make it work for the business too.</p>
-      </div>
-      <div class="reveal d2">
-        <div class="principles">
-          <div class="principle"><i></i>User first</div>
-          <div class="principle"><i></i>Simplicity</div>
-          <div class="principle"><i></i>Solve problems before designing</div>
-          <div class="principle"><i></i>Less cognitive load</div>
-          <div class="principle"><i></i>Data-informed decisions</div>
-          <div class="principle"><i></i>Beautiful yet functional</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- JOURNEY: EXPERIENCE + EDUCATION -->
-<section id="journey" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow reveal">Journey</div>
-    <h2 class="section-title reveal d1">Experience &amp; education</h2>
-    <div class="two-col" style="margin-top:56px">
-      <div class="reveal d1">
-        <div class="col-label"><i>—</i>Professional Experience</div>
-        <div class="timeline">
-          <div class="t-item">
-            <span class="t-date">March 2025 — Present</span>
-            <h3>Junior UI/UX Designer</h3>
-            <div class="place">EchoLogyx</div>
-            <div class="t-tags">
-              <span>A/B Testing</span><span>E-commerce website design</span><span>UX research</span><span>Usability testing</span><span>User flows</span><span>UI</span><span>Interactive prototyping</span><span>Developer collaboration</span><span>Stakeholder communication</span><span>Data-driven design</span><span>AIX Design</span>
-            </div>
-          </div>
-          <div class="t-item">
-            <span class="t-date">Sep 2024 — Feb 2025</span>
-            <h3>UI/UX Designer</h3>
-            <div class="place">REPLIQ Ltd.</div>
-            <div class="t-tags">
-              <span>Enterprise dashboards</span><span>UX research</span><span>Usability testing</span><span>User flows</span><span>Wireframing</span><span>High-fidelity UI</span><span>Interactive prototyping</span><span>Developer collaboration</span><span>Stakeholder communication</span><span>Data-driven design</span>
-            </div>
-          </div>
-          <div class="t-item">
-            <span class="t-date">Mar 2024 — Mar 2025 · 1 yr 1 mo</span>
-            <h3>Social Media &amp; Graphics Coordinator</h3>
-            <div class="place">IEEE Premier University Student Branch · Full-time · Bangladesh, On-site</div>
-          </div>
-        </div>
-      </div>
-      <div class="reveal d2">
-        <div class="col-label"><i>—</i>Education &amp; Certifications</div>
-        <div class="timeline">
-          <div class="t-item">
-            <span class="t-date">Graduated 2025</span>
-            <h3>B.Sc. in Computer Science &amp; Engineering</h3>
-            <div class="place">Premier University</div>
-          </div>
-          <div class="t-item">
-            <span class="t-date">Certifications</span>
-            <h3>Professional Development</h3>
-            <div class="certs">
-              <div class="cert">
-                <b>Foundations of User Experience (UX) Design</b>
-                <span>Issued by Coursera</span>
-                <a href="https://www.coursera.org/account/accomplishments/verify/WUDE47ZKP9QH" target="_blank" rel="noopener">Show credential ↗</a>
-              </div>
-              <div class="cert">
-                <b>Enterprise Design Thinking Practitioner</b>
-                <span>Issued by IBM</span>
-                <a href="https://www.credly.com/badges/fa158f29-56a6-4be1-aedd-d942977779ef/linked_in_profile" target="_blank" rel="noopener">Show credential ↗</a>
-              </div>
-              <div class="cert">
-                <b>Digital Skills: User Experience</b>
-                <span>Issued by Accenture</span>
-                <a href="https://www.futurelearn.com/certificates/0zv4smm" target="_blank" rel="noopener">Show credential ↗</a>
-              </div>
-              <div class="cert">
-                <b>Python</b>
-                <span>Issued by Kaggle</span>
-                <a href="https://www.kaggle.com/learn/certification/showrovghoshroy/python" target="_blank" rel="noopener">Show credential ↗</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow reveal">Capabilities</div>
-    <h2 class="section-title reveal d1">Skills that ship real products</h2>
-    <div class="skills-grid" style="margin-top:56px">
-      <div class="skill-card reveal">
-        <h3><span class="num">01</span>UX</h3>
-        <div class="chips"><span>UX Design</span><span>UX Research</span><span>Information Architecture</span><span>User Interviews</span><span>Usability Testing</span><span>Accessibility</span><span>Journey Mapping</span><span>Personas</span><span>UX Audit</span></div>
-      </div>
-      <div class="skill-card reveal d1">
-        <h3><span class="num">02</span>UI</h3>
-        <div class="chips"><span>Visual Design</span><span>Responsive Design</span><span>Mobile Design</span><span>Web Design</span><span>Dashboard Design</span><span>SaaS Design</span><span>Design Systems</span><span>Component Libraries</span></div>
-      </div>
-      <div class="skill-card reveal d2">
-        <h3><span class="num">03</span>Product</h3>
-        <div class="chips"><span>Product Strategy</span><span>Business-driven UX</span><span>Product Discovery</span><span>Interaction Design</span><span>Wireframing</span><span>Prototyping</span></div>
-      </div>
-      <div class="skill-card reveal">
-        <h3><span class="num">04</span>AI</h3>
-        <div class="chips"><span>AI-assisted Design</span><span>Prompt Engineering</span><span>AI Workflow Integration</span><span>Design Automation</span></div>
-      </div>
-      <div class="skill-card reveal d1">
-        <h3><span class="num">05</span>Front-End &amp; Tools</h3>
-        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript (Basic)</span><span>Figma</span><span>FigJam</span><span>Photoshop</span><span>Illustrator</span><span>Framer</span><span>Miro</span><span>ChatGPT</span><span>Claude AI</span></div>
-      </div>
-      <div class="skill-card reveal d2">
-        <h3><span class="num">06</span>Soft Skills</h3>
-        <div class="chips"><span>Problem Solving</span><span>Critical Thinking</span><span>Communication</span><span>Collaboration</span><span>Leadership</span><span>Strategic Thinking</span><span>Agile Workflow</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="services" id="services">
-  <div class="wrap">
-    <div class="eyebrow reveal">Services</div>
-    <h2 class="section-title reveal d1">What I can do for you</h2>
-    <p class="section-lede reveal d2" style="margin-bottom:52px">From discovery and research to pixel-perfect UI and developer handoff — I can take a product the whole way, or jump in wherever you need me.</p>
-    <div class="svc-grid" id="svcGrid"></div>
-  </div>
-</section>
-
-<!-- DESIGN PRESENCE -->
 <section id="work">
   <div class="wrap">
-    <div class="eyebrow reveal">Design Presence</div>
-    <h2 class="section-title reveal d1">See my work where it lives</h2>
-    <p class="section-lede reveal d2" style="margin-bottom:52px">Case studies on Behance, shots on Dribbble, experiments on GitHub. Pick a platform and have a look around.</p>
-    <div class="presence-grid">
-      <a class="p-card reveal" href="https://www.behance.net/turjoghoshroy" target="_blank" rel="noopener">
-        <div class="p-logo"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M4.654 3c.461 0 .887.035 1.278.14.39.07.711.216.996.391s.497.426.641.747c.14.32.216.711.216 1.137 0 .496-.106.922-.356 1.242-.215.32-.566.606-.997.817.606.176 1.067.496 1.348.922s.461.957.461 1.563c0 .496-.105.922-.285 1.278a2.3 2.3 0 0 1-.782.887c-.32.215-.711.39-1.137.496a5.3 5.3 0 0 1-1.278.176L0 12.803V3zm-.285 3.978c.39 0 .71-.105.957-.285.246-.18.355-.497.355-.887 0-.216-.035-.426-.105-.567a1 1 0 0 0-.32-.355 1.8 1.8 0 0 0-.461-.176c-.176-.035-.356-.035-.567-.035H2.17v2.31c0-.005 2.2-.005 2.2-.005zm.105 4.193c.215 0 .426-.035.606-.07.176-.035.356-.106.496-.216s.25-.215.356-.39c.07-.176.14-.391.14-.641 0-.496-.14-.852-.426-1.102-.285-.215-.676-.32-1.137-.32H2.17v2.734h2.305zm6.858-.035q.428.427 1.278.426c.39 0 .746-.106 1.032-.286q.426-.32.53-.64h1.74c-.286.851-.712 1.457-1.278 1.848-.566.355-1.243.566-2.06.566a4.1 4.1 0 0 1-1.527-.285 2.8 2.8 0 0 1-1.137-.782 2.85 2.85 0 0 1-.712-1.172c-.175-.461-.25-.957-.25-1.528 0-.531.07-1.032.25-1.493.18-.46.426-.852.747-1.207.32-.32.711-.606 1.137-.782a4 4 0 0 1 1.493-.285c.606 0 1.137.105 1.598.355.46.25.817.532 1.102.958.285.39.496.851.641 1.348.07.496.105.996.07 1.563h-5.15c0 .58.21 1.11.496 1.396m2.24-3.732c-.25-.25-.642-.391-1.103-.391-.32 0-.566.07-.781.176s-.356.25-.496.39a.96.96 0 0 0-.25.497c-.036.175-.07.32-.07.46h3.196c-.07-.526-.25-.882-.497-1.132zm-3.127-3.728h3.978v.957h-3.978z"/></svg></div>
-        <h3>Behance</h3>
-        <p>My full case studies — the research, the process, and the final UI, start to finish.</p>
-        <span class="visit">Visit profile →</span>
+    <div class="head"><h2>Selected work</h2><p class="muted">Product concepts and practice projects, pulled from my Dribbble and Behance.</p></div>
+    <div class="lead">
+      <a class="shot big" href="https://dribbble.com/shots/27874910-Northline-Agency-CRM-and-Operations-App" target="_blank" rel="noopener">
+        <figure><img src="northline.webp" width="1200" height="900" alt="Three phone screens of the Northline agency dashboard showing cash flow, approvals and tasks" loading="lazy"></figure>
+        <div><h3>Northline</h3><p class="muted">An iOS app for running an agency. Cash flow, client approvals, projects and today's tasks sit on one quiet home screen.</p></div>
       </a>
-      <a class="p-card reveal d1" href="https://dribbble.com/turjoghoshroy" target="_blank" rel="noopener">
-        <div class="p-logo"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.584 0 0 3.584 0 8s3.584 8 8 8c4.408 0 8-3.584 8-8s-3.592-8-8-8m5.284 3.688a6.8 6.8 0 0 1 1.545 4.251c-.226-.043-2.482-.503-4.755-.217-.052-.112-.096-.234-.148-.355-.139-.33-.295-.668-.451-.99 2.516-1.023 3.662-2.498 3.81-2.69zM8 1.18c1.735 0 3.323.65 4.53 1.718-.122.174-1.155 1.553-3.584 2.464-1.12-2.056-2.36-3.74-2.551-4A7 7 0 0 1 8 1.18m-2.907.642A43 43 0 0 1 7.627 5.77c-3.193.85-6.013.833-6.317.833a6.87 6.87 0 0 1 3.783-4.78zM1.163 8.01V7.8c.295.01 3.61.053 7.02-.971.199.381.381.772.555 1.162l-.27.078c-3.522 1.137-5.396 4.243-5.553 4.504a6.82 6.82 0 0 1-1.752-4.564zM8 14.837a6.8 6.8 0 0 1-4.19-1.44c.12-.252 1.509-2.924 5.361-4.269.018-.009.026-.009.044-.017a28.3 28.3 0 0 1 1.457 5.18A6.7 6.7 0 0 1 8 14.837m3.81-1.171c-.07-.417-.435-2.412-1.328-4.868 2.143-.338 4.017.217 4.251.295a6.77 6.77 0 0 1-2.924 4.573z"/></svg></div>
-        <h3>Dribbble</h3>
-        <p>UI shots and visual explorations I post across web, mobile, and SaaS.</p>
-        <span class="visit">Visit profile →</span>
+      <a class="shot" href="https://dribbble.com/shots/27821639-Flowday-Calm-Productivity-Dashboard" target="_blank" rel="noopener">
+        <figure><img src="flowday.webp" width="1200" height="900" alt="Flowday productivity app in dark and light mode" loading="lazy"></figure>
+        <h3>Flowday</h3><p class="muted">A calm productivity app that tells you what to do now, built around one clear week.</p>
       </a>
-      <a class="p-card reveal d2" href="https://www.linkedin.com/in/showrovghoshroy/" target="_blank" rel="noopener">
-        <div class="p-logo"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></div>
-        <h3>LinkedIn</h3>
-        <p>My experience, background, and the occasional post about design.</p>
-        <span class="visit">Visit profile →</span>
-      </a>
-      <a class="p-card reveal d3" href="https://github.com/Showrovghoshroy/" target="_blank" rel="noopener">
-        <div class="p-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.6-3.9-1.6-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.2 4.7 18.2 5 18.2 5c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.5 5.6 18.4.5 12 .5z"/></svg></div>
-        <h3>GitHub</h3>
-        <p>Front-end experiments and design-to-code side projects.</p>
-        <span class="visit">Visit profile →</span>
+      <a class="shot" href="https://dribbble.com/shots/27803910-Encore-Music-App-Onboarding-iOS" target="_blank" rel="noopener">
+        <figure><img src="encore.webp" width="1200" height="900" alt="Encore music onboarding screens for picking artists, genres and moods" loading="lazy"></figure>
+        <h3>Encore</h3><p class="muted">Onboarding for a music app. It learns your taste in four steps, and you can always skip.</p>
       </a>
     </div>
+    <div class="strip-head"><h3>More projects</h3><div><button class="arrow" data-dir="-1" aria-label="Previous projects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="arrow" data-dir="1" aria-label="More projects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label="More projects">
+    <a class="shot" href="https://www.behance.net/gallery/204665915/Educational-Website-Landing-Page-Design" target="_blank" rel="noopener"><figure><img src="education.webp" alt="Kido's online learning landing page" loading="lazy"></figure><h3>Kido's website</h3><p class="muted">Education landing page</p></a>
+    <a class="shot" href="https://www.behance.net/gallery/207164517/Learning-Management-Dashboard-Design-" target="_blank" rel="noopener"><figure><img src="learning.webp" alt="Learning management dashboard with study hours and to-do list" loading="lazy"></figure><h3>Kido's dashboard</h3><p class="muted">Learning management</p></a>
+    <a class="shot" href="https://www.behance.net/gallery/204753243/DocSys-a-Medical-Appointment-App-UI-Screen-Design" target="_blank" rel="noopener"><figure><img src="docsys.webp" alt="DocSys medical appointment app on two phones" loading="lazy"></figure><h3>DocSys</h3><p class="muted">Medical appointment app</p></a>
+    <a class="shot" href="https://www.behance.net/gallery/207385849/E-Store-E-Commerce-Website-Landing-Page" target="_blank" rel="noopener"><figure><img src="estore.webp" alt="E-Store clothing shop landing page" loading="lazy"></figure><h3>E-Store</h3><p class="muted">E-commerce landing page</p></a>
+    <a class="shot" href="https://www.behance.net/gallery/204943577/CRM-Website-Landing-Page-Design" target="_blank" rel="noopener"><figure><img src="crm.webp" alt="Solidify CRM website landing page" loading="lazy"></figure><h3>Solidify</h3><p class="muted">CRM website</p></a>
+    <a class="shot" href="https://www.behance.net/gallery/204721839/Ecommerce-Website-Landing-Page-Design-Furniture" target="_blank" rel="noopener"><figure><img src="furniture.webp" alt="Unex furniture shop landing page" loading="lazy"></figure><h3>Unex</h3><p class="muted">Furniture e-commerce</p></a>
+    <a class="shot" href="https://www.behance.net/gallery/206241649/Food-delivery-app-UI" target="_blank" rel="noopener"><figure><img src="food.webp" alt="Food delivery app home and product screens" loading="lazy"></figure><h3>Food delivery</h3><p class="muted">Mobile app UI</p></a>
   </div>
 </section>
 
-<!-- PHILOSOPHY -->
-<section class="philosophy" id="philosophy" style="padding-top:0">
+<section class="about" id="about">
   <div class="wrap">
-    <div class="eyebrow reveal">Design Philosophy</div>
-    <h2 class="reveal d1">Design is about <em>solving problems</em> — not decorating screens.</h2>
-    <div class="phil-grid">
-      <div class="phil reveal"><b>Pain points come first</b><p>I understand the real problem before I open a design tool.</p></div>
-      <div class="phil reveal d1"><b>Business meets user</b><p>Business success and user satisfaction should go hand in hand.</p></div>
-      <div class="phil reveal d2"><b>Reduce cognitive load</b><p>Thoughtful interfaces let people think about their goals, not the UI.</p></div>
-      <div class="phil reveal"><b>Design for daily life</b><p>I want the products I design to make someone's day a little easier.</p></div>
-      <div class="phil reveal d1"><b>Simplicity creates confidence</b><p>Clear, calm interfaces make users feel capable and in control.</p></div>
-      <div class="phil reveal d2"><b>Good UX is invisible</b><p>When my work is right, nobody notices it. They just get things done.</p></div>
+    <img src="me.webp" alt="Portrait of Showrov Ghosh Roy" loading="lazy">
+    <div class="txt">
+      <h2>I start with the problem, not the interface.</h2>
+      <p>I'm a UI/UX designer at EchoLogyx, based in Chittagong, Bangladesh. I care as much about why a product exists as how it looks, so research and strategy come before I touch the UI.</p>
+      <p>I use human-centered methods, a bit of cognitive psychology, and AI in my daily workflow. The goal stays the same: understand the person, respect their attention, and make it work for the business too.</p>
+      <p>When my work is right, nobody notices it. They just get things done.</p>
+      <p><a class="link" href="https://www.linkedin.com/in/showrovghoshroy/" target="_blank" rel="noopener">Connect with me on LinkedIn</a></p>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact" id="contact" style="padding-top:0">
+<section id="experience">
   <div class="wrap">
-    <div class="eyebrow reveal">Contact</div>
-    <div class="contact-grid">
-      <div class="contact-info reveal d1">
-        <h2>Let's build something meaningful together.</h2>
-        <p>Got a product idea, a UX problem, or a team that needs a designer? Tell me about it — I read everything that lands in my inbox.</p>
-        <a class="contact-email" href="mailto:showrovghoshroy@gmail.com">showrovghoshroy@gmail.com</a>
-        <div class="socials">
-          <a href="https://www.linkedin.com/in/showrovghoshroy/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://www.behance.net/turjoghoshroy" target="_blank" rel="noopener">Behance</a>
-          <a href="https://dribbble.com/turjoghoshroy" target="_blank" rel="noopener">Dribbble</a>
-          <a href="https://github.com/Showrovghoshroy/" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-      <form class="form reveal d2" id="contactForm" onsubmit="return handleForm(event)">
-        <div class="form-row">
-          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="you@company.com" required></div>
-        </div>
-        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" placeholder="Company or project name"></div>
-        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Tell me about your project…" required></textarea></div>
-        <button class="btn btn-primary" type="submit">Send message
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-        <span class="form-note" id="formNote">I usually reply within a day.</span>
-      </form>
+    <div class="head"><h2>Experience</h2><a class="link" href="https://www.linkedin.com/in/showrovghoshroy/" target="_blank" rel="noopener">Full history on LinkedIn</a></div>
+    <article class="job"><p class="when">Mar 2025 to present</p><div><h3>Junior UI/UX Designer</h3><p class="org">EchoLogyx<span class="now">Now</span></p><p>A/B testing, e-commerce website design, UX research, usability testing, user flows, UI, interactive prototyping, AIX design, and close work with developers and stakeholders.</p></div></article>
+    <article class="job"><p class="when">Sep 2024 to Feb 2025</p><div><h3>UI/UX Designer</h3><p class="org">REPLIQ Ltd.</p><p>Enterprise dashboards, UX research, usability testing, user flows, wireframes, high-fidelity UI and interactive prototypes.</p></div></article>
+    <article class="job"><p class="when">Mar 2024 to Mar 2025</p><div><h3>Social Media and Graphics Coordinator</h3><p class="org">IEEE Premier University Student Branch</p><p>On-site, Bangladesh.</p></div></article>
+    <article class="job"><p class="when">Graduated 2025</p><div><h3>B.Sc. in Computer Science and Engineering</h3><p class="org">Premier University</p></div></article>
+  </div>
+</section>
+
+<section class="skills" id="skills" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2></div>
+    <dl>
+      <div><dt>UX</dt><dd>Research, information architecture, user interviews, usability testing, accessibility, journey mapping, personas, UX audits</dd></div>
+      <div><dt>UI</dt><dd>Visual design, responsive web, mobile, dashboards, SaaS, design systems, component libraries</dd></div>
+      <div><dt>Product</dt><dd>Strategy, discovery, business-driven UX, interaction design, wireframing, prototyping, developer handoff</dd></div>
+      <div><dt>AI</dt><dd>AI-assisted design, prompt engineering, workflow integration, design automation</dd></div>
+      <div><dt>Tools</dt><dd>Figma, FigJam, Framer, Miro, Photoshop, Illustrator, ChatGPT, Claude, HTML, CSS, basic JavaScript</dd></div>
+      <div><dt>Working style</dt><dd>Problem solving, critical thinking, communication, collaboration, leadership, agile</dd></div>
+    </dl>
+    <div class="certs" id="certificates">
+      <h2>Certificates</h2>
+      <a class="cert" href="https://academy.claude.com/verify/e95f4b0053b81dc542498dec631e5df0" target="_blank" rel="noopener"><span><b>AI Fluency: Framework and Foundations</b><span class="muted">Anthropic, Dec 2026</span></span><span>Show credential</span></a>
+      <a class="cert" href="https://verify.skilljar.com/c/dh8hhguxhtbs" target="_blank" rel="noopener"><span><b>Claude 101</b><span class="muted">Anthropic, Jun 2026</span></span><span>Show credential</span></a>
+      <a class="cert" href="https://www.coursera.org/account/accomplishments/verify/WUDE47ZKP9QH" target="_blank" rel="noopener"><span><b>Foundations of User Experience (UX) Design</b><span class="muted">Coursera</span></span><span>Show credential</span></a>
+      <a class="cert" href="https://www.credly.com/badges/fa158f29-56a6-4be1-aedd-d942977779ef/linked_in_profile" target="_blank" rel="noopener"><span><b>Enterprise Design Thinking Practitioner</b><span class="muted">IBM</span></span><span>Show credential</span></a>
+      <a class="cert" href="https://www.futurelearn.com/certificates/0zv4smm" target="_blank" rel="noopener"><span><b>Digital Skills: User Experience</b><span class="muted">Accenture</span></span><span>Show credential</span></a>
+      <a class="cert" href="https://www.kaggle.com/learn/certification/showrovghoshroy/python" target="_blank" rel="noopener"><span><b>Python</b><span class="muted">Kaggle</span></span><span>Show credential</span></a>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<section class="activity" id="activity">
+  <div class="wrap">
+    <div class="head"><div><h2>From my LinkedIn</h2><p>I post about UX, AI in design and the projects I'm working on.</p></div><a class="btn" href="https://www.linkedin.com/in/showrovghoshroy/" target="_blank" rel="noopener">Follow on LinkedIn</a></div>
+    <ul class="posts" id="posts"></ul>
+    <noscript><a class="link" href="https://www.linkedin.com/in/showrovghoshroy/recent-activity/all/">See my posts on LinkedIn</a></noscript>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="left">
+      <h2>Let's build something meaningful together.</h2>
+      <p class="muted">Got a product idea, a UX problem, or a team that needs a designer? I'm open to freelance and full-time work.</p>
+      <a class="link mail" href="mailto:showrovghoshroy@gmail.com">showrovghoshroy@gmail.com</a>
+      <div class="socials"><a class="link" href="https://www.linkedin.com/in/showrovghoshroy/" target="_blank" rel="noopener">LinkedIn</a><a class="link" href="https://www.behance.net/turjoghoshroy" target="_blank" rel="noopener">Behance</a><a class="link" href="https://dribbble.com/turjoghoshroy" target="_blank" rel="noopener">Dribbble</a><a class="link" href="https://github.com/Showrovghoshroy/" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <form id="form">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label class="full">Company (optional)<input name="company" autocomplete="organization"></label>
+      <label class="full">Message<textarea name="message" required></textarea></label>
+      <button class="btn full" type="submit">Send message</button>
+      <p class="full" id="note" role="status">I usually reply within a day.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<button class="guide" id="guide" type="button" aria-label="Back to the folder"><span class="say" id="say" aria-hidden="true"></span><i class="walker" id="gw"></i></button>
+
 <footer>
-  <div class="wrap">
-    <div class="foot-name" aria-hidden="true">SHOWROV</div>
-    <div class="foot-row">
-      <small>© 2026 Showrov Ghosh Roy&nbsp;|&nbsp;Designed with empathy, strategy, and simplicity.</small>
-      <nav aria-label="Footer navigation">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a>
-      </nav>
+  <div class="office" id="office" role="group" aria-label="Interactive office. Use the left and right arrow keys to walk.">
+    <div class="floors" id="floors">
+    <div class="floor upper" id="upper" inert>
+      <div class="linked"><svg viewBox="0 0 16 16" role="img" aria-label="LinkedIn"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" fill="#fff"/></svg><a class="btn" href="https://www.linkedin.com/in/showrovghoshroy/" target="_blank" rel="noopener">Connect with me</a></div>
+      <svg class="world" viewBox="0 0 2400 360" aria-hidden="true"><g transform="translate(90 318) scale(1.1)"><path d="M0-34C-6-80-34-104-52-108c2 26 18 58 52 74zM0-34C4-90 30-122 50-128c2 32-14 74-50 94zM0-34c-10-44-8-84 2-112 14 30 12 76-2 112z" fill="#062f5c"/><path d="M-22-36h44l-6 36h-32z" fill="#fff"/></g><g transform="translate(190 318)" fill="#fff"><rect x="0" y="-92" width="230" height="60" rx="16"/><rect x="-16" y="-66" width="34" height="50" rx="12"/><rect x="212" y="-66" width="34" height="50" rx="12"/><rect x="4" y="-44" width="222" height="28" rx="8" fill="#cfe0f7"/><path d="M14-16v16M216-16v16" stroke="#062f5c" stroke-width="7"/></g><g transform="translate(520 318) scale(1)"><path d="M0-34C-6-80-34-104-52-108c2 26 18 58 52 74zM0-34C4-90 30-122 50-128c2 32-14 74-50 94zM0-34c-10-44-8-84 2-112 14 30 12 76-2 112z" fill="#062f5c"/><path d="M-22-36h44l-6 36h-32z" fill="#fff"/></g><g transform="translate(1080 318) scale(1.1)"><path d="M0-34C-6-80-34-104-52-108c2 26 18 58 52 74zM0-34C4-90 30-122 50-128c2 32-14 74-50 94zM0-34c-10-44-8-84 2-112 14 30 12 76-2 112z" fill="#062f5c"/><path d="M-22-36h44l-6 36h-32z" fill="#fff"/></g><g transform="translate(1180 318)" fill="#fff"><rect x="0" y="-92" width="230" height="60" rx="16"/><rect x="-16" y="-66" width="34" height="50" rx="12"/><rect x="212" y="-66" width="34" height="50" rx="12"/><rect x="4" y="-44" width="222" height="28" rx="8" fill="#cfe0f7"/><path d="M14-16v16M216-16v16" stroke="#062f5c" stroke-width="7"/></g><g transform="translate(1830 318) scale(1)"><path d="M0-34C-6-80-34-104-52-108c2 26 18 58 52 74zM0-34C4-90 30-122 50-128c2 32-14 74-50 94zM0-34c-10-44-8-84 2-112 14 30 12 76-2 112z" fill="#062f5c"/><path d="M-22-36h44l-6 36h-32z" fill="#fff"/></g><g class="st" data-x="2210"><rect x="2126" y="46" width="168" height="272" fill="#fff"/><rect x="2126" y="2" width="168" height="38" rx="7" fill="#0b1130"/><text x="2146" y="28" font-size="18" fill="#fff">Office</text><path d="M2276 14v15m-7-7 7 7 7-7" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2314" cy="190" r="8" fill="#fff"/><circle class="on" cx="2314" cy="190" r="8" fill="#ffd84d"/></g><g transform="translate(2362 318) scale(0.85)"><path d="M0-34C-6-80-34-104-52-108c2 26 18 58 52 74zM0-34C4-90 30-122 50-128c2 32-14 74-50 94zM0-34c-10-44-8-84 2-112 14 30 12 76-2 112z" fill="#062f5c"/><path d="M-22-36h44l-6 36h-32z" fill="#fff"/></g></svg>
     </div>
+    <div class="floor">
+    <div class="sign" aria-hidden="true">SHOWROV</div>
+    <svg class="world" id="world" viewBox="0 0 2400 360" aria-hidden="true"><defs><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d" stop-opacity=".5"/><stop offset="1" stop-color="#ffd84d" stop-opacity=".06"/></linearGradient></defs><g class="st" data-x="330"><rect x="130" y="204" width="350" height="12" rx="3" fill="#fff"/><path d="M150 216v102M460 216v102" stroke="#fff" stroke-width="8"/><rect x="380" y="216" width="70" height="66" rx="4" fill="#dfe5ff"/><path d="M400 238h30M400 262h30" stroke="#1636d6" stroke-width="4" stroke-linecap="round"/><rect x="198" y="58" width="176" height="126" rx="9" fill="#0b1130"/><path d="M276 184h20v14h26v6h-72v-6h26z" fill="#0b1130"/><image class="on" href="northline.webp" x="206" y="66" width="160" height="110" preserveAspectRatio="xMidYMid slice"/><path class="on" d="M176 128l30-10 34 86h-92z" fill="url(#glow)"/><path d="M150 201h34M166 200l-16-52 34-36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M180 98l14-4 16 24-38 13z" fill="#0b1130"/><ellipse class="on" cx="191" cy="125" rx="9" ry="4" fill="#ffd84d" transform="rotate(-18 191 125)"/><path d="M400 186h22v18h-22z" fill="#dfe5ff"/><path d="M422 190h7v9h-7" fill="none" stroke="#dfe5ff" stroke-width="3"/></g><g transform="translate(270 318)" fill="#0b1130"><rect x="-6" y="-104" width="12" height="62" rx="6"/><rect x="-40" y="-52" width="46" height="12" rx="6"/><rect x="-20" y="-42" width="6" height="30"/><path d="M-38-6l21-10 21 10z"/><circle cx="-36" cy="-4" r="4"/><circle cx="4" cy="-4" r="4"/></g><g transform="translate(560 318) scale(1)"><path d="M0-34C-6-80-34-104-52-108c2 26 18 58 52 74zM0-34C4-90 30-122 50-128c2 32-14 74-50 94zM0-34c-10-44-8-84 2-112 14 30 12 76-2 112z" fill="#0b1130"/><path d="M-22-36h44l-6 36h-32z" fill="#fff"/></g><g class="st" data-x="900"><rect x="660" y="6" width="480" height="312" fill="var(--glass)"/><path d="M660 318V6h480v312M820 6v312M980 6v312" fill="none" stroke="#fff" stroke-width="5"/><rect x="738" y="46" width="324" height="168" rx="6" fill="#fff"/><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path class="ink" pathLength="1" style="--n:0" d="M764 78h62v40h-62z" stroke="#17171a"/><path class="ink" pathLength="1" style="--n:1" d="M832 98h34m-9-8 9 8-9 8" stroke="#17171a"/><path class="ink" pathLength="1" style="--n:2" d="M898 72l32 26-32 26-26-26z" stroke="#1f45ff"/><path class="ink" pathLength="1" style="--n:3" d="M936 98h32m-9-8 9 8-9 8" stroke="#17171a"/><path class="ink" pathLength="1" style="--n:4" d="M976 78h60v40h-60z" stroke="#17171a"/><path class="ink" pathLength="1" style="--n:5" d="M898 130v30m-8-9 8 9 8-9" stroke="#17171a"/><path class="ink" pathLength="1" style="--n:6" d="M866 168h64v26h-64z" stroke="#1f45ff"/></g><g class="on"><rect x="768" y="142" width="38" height="38" fill="#ffd84d"/><rect x="814" y="150" width="38" height="38" fill="#ff9ec4"/><rect x="984" y="146" width="38" height="38" fill="#9be7c0"/></g><path d="M730 214h340" stroke="#0b1130" stroke-width="6" stroke-linecap="round"/><rect x="780" y="262" width="240" height="11" rx="4" fill="#fff"/><path d="M816 273l-10 45M984 273l10 45" stroke="#fff" stroke-width="7"/></g><g transform="translate(1210 318) scale(1.15)"><path d="M0-34C-6-80-34-104-52-108c2 26 18 58 52 74zM0-34C4-90 30-122 50-128c2 32-14 74-50 94zM0-34c-10-44-8-84 2-112 14 30 12 76-2 112z" fill="#0b1130"/><path d="M-22-36h44l-6 36h-32z" fill="#fff"/></g><g class="st" data-x="1450"><rect x="1310" y="70" width="280" height="9" rx="3" fill="#fff"/><g fill="#dfe5ff"><path d="M1330 44h26v26h-26zM1366 50h22v20h-22zM1500 40h20v30h-20z"/></g><path d="M1530 46h44v24h-44z" fill="#0b1130"/><rect x="1290" y="206" width="320" height="112" fill="#0b1130"/><rect x="1278" y="194" width="344" height="14" rx="4" fill="#fff"/><path d="M1318 226v74M1346 226v74M1374 226v74M1402 226v74M1430 226v74M1458 226v74M1486 226v74M1514 226v74M1542 226v74M1570 226v74" stroke="#24306b" stroke-width="4"/><rect x="1322" y="118" width="108" height="76" rx="8" fill="#fff"/><rect x="1336" y="150" width="80" height="30" fill="#0b1130"/><path d="M1366 150h20v10h-20z" fill="#dfe5ff"/><circle cx="1346" cy="134" r="5" fill="#0b1130"/><circle class="on" cx="1346" cy="134" r="5" fill="#ffd84d"/><path d="M1366 166h20v14h-20z" fill="#fff"/><g fill="#fff"><path d="M1488 160h48v24c0 6-4 10-10 10h-28c-6 0-10-4-10-10z"/><path d="M1536 166h8a8 8 0 0 1 0 18h-8" fill="none" stroke="#fff" stroke-width="5"/></g><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path class="steam" d="M1500 148c-6-8 6-12 0-22"/><path class="steam" style="animation-delay:.4s" d="M1514 146c-6-8 6-12 0-22"/><path class="steam" style="animation-delay:.8s" d="M1528 148c-6-8 6-12 0-22"/></g></g><g transform="translate(1690 318) scale(0.9)"><path d="M0-34C-6-80-34-104-52-108c2 26 18 58 52 74zM0-34C4-90 30-122 50-128c2 32-14 74-50 94zM0-34c-10-44-8-84 2-112 14 30 12 76-2 112z" fill="#0b1130"/><path d="M-22-36h44l-6 36h-32z" fill="#fff"/></g><g class="st" data-x="1905"><g class="fr" style="transition-delay:0ms"><rect x="1770" y="44" width="82" height="66" rx="3" fill="#fff"/><rect x="1777" y="51" width="68" height="52" fill="#ffe9e0"/><path d="M1790 66h42M1797 76h28" stroke="#17171a" stroke-width="4" stroke-linecap="round"/><circle cx="1811" cy="91" r="6" fill="#1f45ff"/></g><g class="fr" style="transition-delay:50ms"><rect x="1864" y="44" width="82" height="66" rx="3" fill="#fff"/><rect x="1871" y="51" width="68" height="52" fill="#ffe9e0"/><path d="M1884 66h42M1891 76h28" stroke="#17171a" stroke-width="4" stroke-linecap="round"/><circle cx="1905" cy="91" r="6" fill="#1f45ff"/></g><g class="fr" style="transition-delay:100ms"><rect x="1958" y="44" width="82" height="66" rx="3" fill="#fff"/><rect x="1965" y="51" width="68" height="52" fill="#dfe5ff"/><path d="M1978 66h42M1985 76h28" stroke="#17171a" stroke-width="4" stroke-linecap="round"/><circle cx="1999" cy="91" r="6" fill="#1f45ff"/></g><g class="fr" style="transition-delay:150ms"><rect x="1770" y="126" width="82" height="66" rx="3" fill="#fff"/><rect x="1777" y="133" width="68" height="52" fill="#dfe5ff"/><path d="M1790 148h42M1797 158h28" stroke="#17171a" stroke-width="4" stroke-linecap="round"/><circle cx="1811" cy="173" r="6" fill="#1f45ff"/></g><g class="fr" style="transition-delay:200ms"><rect x="1864" y="126" width="82" height="66" rx="3" fill="#fff"/><rect x="1871" y="133" width="68" height="52" fill="#dfe5ff"/><path d="M1884 148h42M1891 158h28" stroke="#17171a" stroke-width="4" stroke-linecap="round"/><circle cx="1905" cy="173" r="6" fill="#1f45ff"/></g><g class="fr" style="transition-delay:250ms"><rect x="1958" y="126" width="82" height="66" rx="3" fill="#fff"/><rect x="1965" y="133" width="68" height="52" fill="#dfe5ff"/><path d="M1978 148h42M1985 158h28" stroke="#17171a" stroke-width="4" stroke-linecap="round"/><circle cx="1999" cy="173" r="6" fill="#1f45ff"/></g><rect x="1790" y="246" width="232" height="26" rx="12" fill="#fff"/><path d="M1816 272v46M1996 272v46" stroke="#0b1130" stroke-width="8"/></g><g class="st" data-x="2210"><rect x="2126" y="46" width="168" height="272" fill="#fff"/><rect x="2126" y="2" width="168" height="38" rx="7" fill="#0b1130"/><g transform="translate(2146 10) scale(1.6)"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" fill="#fff"/></g><text x="2180" y="28" font-size="18" fill="#fff">LinkedIn</text><path d="M2276 29v-15m-7 7 7-7 7 7" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2314" cy="190" r="8" fill="#fff"/><circle class="on" cx="2314" cy="190" r="8" fill="#ffd84d"/></g><g transform="translate(2362 318) scale(0.85)"><path d="M0-34C-6-80-34-104-52-108c2 26 18 58 52 74zM0-34C4-90 30-122 50-128c2 32-14 74-50 94zM0-34c-10-44-8-84 2-112 14 30 12 76-2 112z" fill="#0b1130"/><path d="M-22-36h44l-6 36h-32z" fill="#fff"/></g></svg>
+    </div>
+    </div>
+    <div class="cab" id="cab" aria-hidden="true"></div>
+    <div class="man" id="man" aria-hidden="true"><div class="step"><i class="walker" id="mw"></i></div></div>
+    <div class="cab front" id="cabf" aria-hidden="true"><i></i><i></i></div>
+    <div class="talk-box" id="box"></div>
+    <div class="walkbar"><button class="arrow" type="button" data-walk="-1" aria-label="Walk left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span>Drag me, click the floor, or use the arrow keys</span><button class="arrow" type="button" data-walk="1" aria-label="Walk right"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
+  <div class="wrap legal"><span>© 2026 Showrov Ghosh Roy | Designed with empathy, strategy, and simplicity.</span><a class="link" href="#home">Back to the folder</a></div>
 </footer>
 
-<script>
-// ------- theme toggle -------
-const themeBtn=document.getElementById('themeBtn');
-const setIcon=()=>{
-  const dark=document.documentElement.classList.contains('dark');
-  themeBtn.innerHTML=dark
-    ?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
-    :'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-};
-// ------- theme: saved choice > system preference -------
-const savedTheme=localStorage.getItem('theme');
-if(savedTheme==='dark'||(!savedTheme&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
-  document.documentElement.classList.add('dark');
-}
-setIcon();
-themeBtn.addEventListener('click',()=>{
-  const dark=document.documentElement.classList.toggle('dark');
-  localStorage.setItem('theme',dark?'dark':'light');
-  setIcon();
-});
-
-// ------- mobile menu -------
-const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
-menuBtn.addEventListener('click',()=>{
-  const open=navLinks.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded',open);
-});
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
-
-// ------- services list -------
-const services=["UI Design","UX Design","Product Design","UX Research","UX Audit","UX Strategy","Mobile App Design","Web Design","SaaS Design","Dashboard Design","Design Systems","Information Architecture","Wireframing","Interactive Prototyping","Accessibility Review","User Testing","AI-assisted UX Consulting","Product Discovery","Developer Handoff"];
-const icon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>';
-document.getElementById('svcGrid').innerHTML=services.map((s,i)=>`<div class="svc reveal ${i%3===1?'d1':i%3===2?'d2':''}">${icon}${s}</div>`).join('');
-
-// ------- scroll reveal -------
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
-},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-// ------- active nav link -------
-const sections=[...document.querySelectorAll('section[id]')];
-const links=[...document.querySelectorAll('.nav-links a')];
-const spy=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));
-    }
-  });
-},{rootMargin:'-40% 0px -55% 0px'});
-sections.forEach(s=>spy.observe(s));
-
-// ------- contact form (EmailJS) -------
-const EMAILJS_PUBLIC_KEY='aT7XNkika4wBXUWdv';
-const EMAILJS_SERVICE_ID='service_oiapt7g';
-const EMAILJS_TEMPLATE_ID='template_lq6fwse';
-
-(function loadEmailJS(){
-  const s=document.createElement('script');
-  s.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
-  s.onload=()=>emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});
-  document.head.appendChild(s);
-})();
-
-function handleForm(e){
-  e.preventDefault();
-  const f=e.target;
-  const btn=f.querySelector('button[type="submit"]');
-  const note=document.getElementById('formNote');
-  const params={
-    name:f.name.value,
-    email:f.email.value,
-    company:f.company.value||'—',
-    message:f.message.value,
-    from_name:f.name.value,
-    from_email:f.email.value,
-    reply_to:f.email.value,
-    title:'Portfolio contact from '+f.name.value+(f.company.value?' ('+f.company.value+')':'')
-  };
-  btn.disabled=true;
-  const btnHTML=btn.innerHTML;
-  btn.textContent='Sending…';
-  note.textContent='';
-  if(!window.emailjs){
-    // SDK blocked or offline: fall back to email app
-    const body=encodeURIComponent(`Name: ${params.name}\nEmail: ${params.email}\nCompany: ${params.company}\n\n${params.message}`);
-    window.location.href=`mailto:showrovghoshroy@gmail.com?subject=${encodeURIComponent(params.title)}&body=${body}`;
-    btn.disabled=false;btn.innerHTML=btnHTML;
-    return false;
-  }
-  emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,params)
-    .then(()=>{
-      f.reset();
-      btn.innerHTML=btnHTML;
-      btn.disabled=false;
-      note.textContent='✓ Message sent — I usually reply within a day.';
-      note.style.color='#22c55e';
-    })
-    .catch(err=>{
-      console.error('EmailJS error:',err);
-      btn.innerHTML=btnHTML;
-      btn.disabled=false;
-      note.textContent='Something went wrong. Please email me directly at showrovghoshroy@gmail.com';
-      note.style.color='#ef4444';
-    });
-  return false;
-}
-// ------- 3D tilt on hero photo card -------
-(function(){
-  const wrap=document.querySelector('.hero-photo');
-  const card=document.querySelector('.photo-card');
-  if(!wrap||!card)return;
-  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  wrap.addEventListener('mousemove',e=>{
-    const r=wrap.getBoundingClientRect();
-    const px=(e.clientX-r.left)/r.width-.5;   // -0.5 .. 0.5
-    const py=(e.clientY-r.top)/r.height-.5;
-    card.style.transform=`rotateY(${px*14}deg) rotateX(${py*-14}deg) scale(1.02)`;
-  });
-  wrap.addEventListener('mouseleave',()=>{
-    card.style.transition='transform .5s ease';
-    card.style.transform='rotateY(0) rotateX(0) scale(1)';
-    setTimeout(()=>card.style.transition='',500);
-  });
-})();
-
-// ------- custom cursor (Portavia style) -------
-if(window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const dot=document.createElement('div'),ring=document.createElement('div');
-  dot.className='cursor-dot';ring.className='cursor-ring';
-  document.body.append(dot,ring);
-  let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
-  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;});
-  (function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(loop);})();
-  document.querySelectorAll('a,button,.skill-card,.svc').forEach(el=>{
-    el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
-    el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
-  });
-}
-
-</script>
-
+<script src="posts.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
